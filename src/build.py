@@ -49,6 +49,25 @@ def place(ref):
 
 def url(ref): return "https://www.sefaria.org/" + ref.replace(" ", "_").replace(":", ".")
 
+def next_ref(ref):
+    m = re.match(r"^(.*) (\d+)([ab]):(\d+)$", ref)
+    if not m: return None
+    book, d, a, seg = m.group(1), int(m.group(2)), m.group(3), int(m.group(4))
+    for c in (f"{book} {d}{a}:{seg+1}", f"{book} {d}b:1" if a == "a" else f"{book} {d+1}a:1"):
+        t = text_of(c)
+        if t: return clean(t)
+    return None
+
+def complete_sentence(ref, t):
+    """Sefaria splits some sentences across an amud boundary; finish the sentence from the next segment."""
+    if " on " in ref or not isinstance(t, str): return t
+    plain = re.sub(r"<[^>]+>", "", t).strip()
+    if not plain or plain[-1] in ".:?!\u05f4\"'": return t
+    nx = next_ref(ref)
+    if not nx or not isinstance(nx, str): return t
+    m = re.search(r"^.*?[.:?!]", nx)
+    return t + " " + (m.group(0) if m else nx)
+
 def build_siman(C):
     n = C["n"]
     sa = text_of(f"Shulchan Arukh, Orach Chayim {n}") or []
@@ -65,6 +84,7 @@ def build_siman(C):
         srcs = []
         for s in sc["sources"]:
             t = clean(text_of(s["ref"]))
+            if t: t = complete_sentence(s["ref"], t)
             if not t:
                 print("MISSING SOURCE", s["ref"], file=sys.stderr); continue
             k, l = kind_label(s["ref"])
