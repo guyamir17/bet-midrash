@@ -959,8 +959,8 @@
     },
     {
      "ref": "Rashba on Shabbat 21b:6",
-     "pre": "הרשב\"א מביא את פירוש רש\"י, שמניחים בחצר, וחולק עליו.",
-     "post": "הראיה של הרשב\"א היא מהמשנה בבבא קמא. חנווני שהניח נר בחוץ, ופשתן של גמל נדלק ממנו, חייב לשלם. אבל בנר חנוכה הוא פטור, \"מפני שהוציאו ברשות\". אם מצוות נר חנוכה היא בחצר, מי התיר לחנווני להניח את הנר ממש ברחוב? מכאן שהמצווה היא \"מבחוץ ממש\".",
+     "pre": "הרשב\"א מביא את פירוש רש\"י, שמניחים בחצר ולא ברשות הרבים, וחולק עליו.",
+     "post": "הראיה של הרשב\"א היא מהמשנה בבבא קמא. חנווני שהניח נר בחוץ, ופשתן של גמל נדלק ממנו, חייב לשלם. אבל בנר חנוכה הוא פטור, \"מפני שהוציאו ברשות\". אם מצוות נר חנוכה היא בחצר, מי התיר לחנווני להניח את הנר ממש ברחוב? מכאן שהמצווה היא \"מבחוץ ממש\". הרשב\"א חולק על רש\"י בלבד, ואינו דן בפתח החצר של תוספות. גם הריטב\"א (שבת כא ע\"ב) כותב שמנהגם היה להדליק \"מבחוץ ממש\", כמוכח מהמשנה של הגמל, ומפרש שרש\"י לא בא לאסור זאת, אלא להוסיף שאפשר להניח גם בפנים, סמוך לחוץ, באופן שבני רשות הרבים יכירו.",
      "excerpt": [
       [
        "פירש רש\"י",
@@ -1076,8 +1076,8 @@
    "figures": [
     {
      "after": "Rashba on Shabbat 21b:6",
-     "svg": "<svg viewBox='0 0 340 270' xmlns='http://www.w3.org/2000/svg' font-family='Assistant, sans-serif' role='img' style='width:100%;height:auto;display:block'><style>text{direction:rtl;unicode-bidi:plaintext}</style><rect x='0' y='212' width='340' height='58' fill='#e7e2d7'/><text x='170' y='258' font-size='12' fill='#6f685c' font-weight='400' text-anchor='middle'>רשות הרבים (הרחוב)</text><path d='M150,212 L40,212 L40,62 L300,62 L300,212 L190,212' fill='#f6efdc' stroke='#a8741a' stroke-width='2'/><text x='68' y='84' font-size='13' fill='#a8741a' font-weight='700' text-anchor='middle'>חצר</text><text x='232' y='226' font-size='10' fill='#6f685c' font-weight='400' text-anchor='middle'>פתח החצר</text><path d='M155,104 L110,104 L110,22 L230,22 L230,104 L185,104' fill='#dfe8f2' stroke='#1f4e79' stroke-width='2'/><text x='170' y='62' font-size='14' fill='#1f4e79' font-weight='700' text-anchor='middle'>בית</text><text x='170' y='98' font-size='10' fill='#6f685c' font-weight='400' text-anchor='middle'>פתח הבית</text><g transform='translate(170,112) scale(1.0)'><rect x='-3' y='0' width='6' height='12' rx='1.5' fill='#efe3c6' stroke='#a8741a' stroke-width='1'/><path d='M0,-11 C4,-6 4,-2 0,0 C-4,-2 -4,-6 0,-11 Z' fill='#f2a33a' stroke='#d9822b' stroke-width='0.8'/></g><text x='118' y='122' font-size='13' fill='#1f4e79' font-weight='700' text-anchor='middle'>רש״י</text><g transform='translate(170,196) scale(1.0)'><rect x='-3' y='0' width='6' height='12' rx='1.5' fill='#efe3c6' stroke='#a8741a' stroke-width='1'/><path d='M0,-11 C4,-6 4,-2 0,0 C-4,-2 -4,-6 0,-11 Z' fill='#f2a33a' stroke='#d9822b' stroke-width='0.8'/></g><text x='118' y='205' font-size='13' fill='#2f6b4f' font-weight='700' text-anchor='middle'>תוספות</text><g transform='translate(170,236) scale(1.0)'><rect x='-3' y='0' width='6' height='12' rx='1.5' fill='#efe3c6' stroke='#a8741a' stroke-width='1'/><path d='M0,-11 C4,-6 4,-2 0,0 C-4,-2 -4,-6 0,-11 Z' fill='#f2a33a' stroke='#d9822b' stroke-width='0.8'/></g><text x='112' y='244' font-size='13' fill='#a33a1f' font-weight='700' text-anchor='middle'>רשב״א</text></svg>",
-     "cap": "רש\"י: בתוך החצר, על פתח הבית. תוספות (וכך פוסק השולחן ערוך): על פתח החצר שפונה לרחוב. הרשב\"א: \"מבחוץ ממש\", ברחוב."
+     "svg": "<svg viewBox='0 0 340 270' xmlns='http://www.w3.org/2000/svg' font-family='Assistant, sans-serif' role='img' style='width:100%;height:auto;display:block'><style>text{direction:rtl;unicode-bidi:plaintext}</style><rect x='0' y='212' width='340' height='58' fill='#e7e2d7'/><text x='170' y='258' font-size='12' fill='#6f685c' font-weight='400' text-anchor='middle'>רשות הרבים (הרחוב)</text><path d='M150,212 L40,212 L40,62 L300,62 L300,212 L190,212' fill='#f6efdc' stroke='#a8741a' stroke-width='2'/><text x='68' y='84' font-size='13' fill='#a8741a' font-weight='700' text-anchor='middle'>חצר</text><text x='232' y='226' font-size='10' fill='#6f685c' font-weight='400' text-anchor='middle'>פתח החצר</text><path d='M155,104 L110,104 L110,22 L230,22 L230,104 L185,104' fill='#dfe8f2' stroke='#1f4e79' stroke-width='2'/><text x='170' y='62' font-size='14' fill='#1f4e79' font-weight='700' text-anchor='middle'>בית</text><text x='170' y='98' font-size='10' fill='#6f685c' font-weight='400' text-anchor='middle'>פתח הבית</text><g transform='translate(170,112) scale(1.0)'><rect x='-3' y='0' width='6' height='12' rx='1.5' fill='#efe3c6' stroke='#a8741a' stroke-width='1'/><path d='M0,-11 C4,-6 4,-2 0,0 C-4,-2 -4,-6 0,-11 Z' fill='#f2a33a' stroke='#d9822b' stroke-width='0.8'/></g><text x='118' y='122' font-size='13' fill='#1f4e79' font-weight='700' text-anchor='middle'>רש״י</text><g transform='translate(170,196) scale(1.0)'><rect x='-3' y='0' width='6' height='12' rx='1.5' fill='#efe3c6' stroke='#a8741a' stroke-width='1'/><path d='M0,-11 C4,-6 4,-2 0,0 C-4,-2 -4,-6 0,-11 Z' fill='#f2a33a' stroke='#d9822b' stroke-width='0.8'/></g><text x='118' y='205' font-size='13' fill='#2f6b4f' font-weight='700' text-anchor='middle'>תוספות</text></svg>",
+     "cap": "רש\"י: בתוך החצר, על פתח הבית. תוספות (וכך פוסק השולחן ערוך): על פתח החצר שפונה לרחוב. הרשב\"א חולק על רש\"י ומוכיח שהנר עומד \"מבחוץ ממש\", בצד שפונה לרשות הרבים."
     },
     {
      "after": "by",
@@ -1095,7 +1095,7 @@
    "summary": {
     "title": "מקום ההנחה",
     "gemara": "ברייתא (שבת כא ע\"ב): \"על פתח ביתו מבחוץ\". מי שדר בעלייה מניח \"בחלון הסמוכה לרשות הרבים\". בשעת הסכנה מניח על השולחן, וצריך נר נוסף כדי להשתמש לאורו (רבא).",
-    "rishonim": "רש\"י: \"מבחוץ – משום פרסומי ניסא\", אבל בחצר, על פתח הבית. הדר בעלייה מניח בחלון כי \"אין לו מקום בחצרו\". תוספות: אם יש חצר, על פתח החצר. הרשב\"א: \"מבחוץ ממש\", ברחוב.",
+    "rishonim": "רש\"י: \"מבחוץ – משום פרסומי ניסא\", אבל בחצר, על פתח הבית. הדר בעלייה מניח בחלון כי \"אין לו מקום בחצרו\". תוספות: אם יש חצר, על פתח החצר. הרשב\"א חולק על רש\"י: \"מבחוץ ממש\" (מהמשנה של החנווני). הריטב\"א: כך היה מנהגם, וגם רש\"י לא בא לאסור.",
     "tur_by": "הטור הולך כתוספות, ולכן מגביל את דין העלייה למי \"שאין לו פתח פתוח לר\"ה\". הבית יוסף מסביר: העלייה פתוחה לתוך הבית, ונר בפתח או בשער החצר ייראה כנר של בעל הבית. \"לא מינכרא מלתא דמשום עלייה הוא\", ולכן בחלון.",
     "sa": "מניחים על הפתח הסמוך לרשות הרבים. אם יש חצר לפני הבית, על פתח החצר. מי שדר בעלייה, בחלון. ובשעת הסכנה, על השולחן, עם נר נוסף.",
     "rema": "",
@@ -1159,13 +1159,19 @@
       },
       {
        "w": "רשב\"א",
-       "t": "\"ואינו מחוור בעיני\" – מבחוץ ממש",
+       "t": "על רש\"י: \"ואינו מחוור בעיני\" – מבחוץ ממש",
+       "k": false,
+       "tr": ""
+      },
+      {
+       "w": "ריטב\"א",
+       "t": "מנהגם – מבחוץ ממש; גם רש\"י לא אוסר",
        "k": false,
        "tr": ""
       }
      ],
      "rel": "מחלוקת",
-     "src": "בית יוסף (רש\"י מול תוספות); הרשב\"א עצמו על רש\"י: \"ואינו מחוור בעיני\""
+     "src": "בית יוסף (רש\"י מול תוספות); הרשב\"א על רש\"י: \"ואינו מחוור בעיני\""
     },
     {
      "s": "טור ובית יוסף",
