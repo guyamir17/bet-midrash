@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>בית מדרש – הלכות חנוכה</title>
+<title>בית מדרש</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
@@ -174,7 +174,7 @@ blockquote cite{display:block;font-family:Assistant,sans-serif;font-style:normal
 <body>
 <header class="top"><div class="in">
   <a href="#home" class="iconbtn" aria-label="בית" id="homeBtn">⌂</a>
-  <div class="t" id="hdrTitle">בית מדרש <small>הלכות חנוכה</small></div>
+  <div class="t" id="hdrTitle">בית מדרש</div>
   <button class="iconbtn" id="fsMinus" aria-label="הקטן טקסט">א−</button>
   <button class="iconbtn" id="fsPlus" aria-label="הגדל טקסט">א+</button>
 </div></header>
@@ -188,7 +188,6 @@ const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DAY = 86400000;
 const INTERVALS = [1, 3, 7, 21, 60];
-const CHANUKAH = new Date("2026-12-04T16:00:00+02:00");
 let DATA = null, P = {seifim:{}, last:null}, db = null, sample = null, saving = Promise.resolve();
 
 /* ---------- storage ---------- */
@@ -275,6 +274,10 @@ document.addEventListener("visibilitychange", () => { if(document.visibilityStat
 /* ---------- helpers ---------- */
 function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove("on"), 1800); }
 function siman(n){ return DATA.simanim.find(s => s.n == n); }
+function secOf(x){ const id = typeof x === "string" ? x : (x && x.sec) || "chanukah"; return (DATA.sections||[]).find(z => z.id === id) || {id, title:"הלכות חנוכה", book:"אורח חיים", sa_url:"Shulchan_Arukh,_Orach_Chayim", tur_url:"Tur,_Orach_Chayim", by_url:"Beit_Yosef,_Orach_Chayim", sched_title:"לוח הלימוד"}; }
+function secCrumb(s){ const z = secOf(s); return `<a href="#sec-${z.id}">${esc(z.title)}</a>`; }
+function secSimanim(id){ return DATA.simanim.filter(s => (s.sec||"chanukah") === id); }
+function secSched(id){ return (DATA.schedule||[]).filter(d => (d.sec||"chanukah") === id); }
 function key(sn, i){ return sn + "-" + i; }
 function dueList(){
   const now = Date.now();
@@ -314,7 +317,7 @@ function renderSrc(z){
   return withNotes(z, srcCard({...base, tag:"rishon", tagText:"ראשונים", label:z.label, place:z.place}));
 }
 function byCard(list, n, he){
-  return srcCard({tag:"tur",tagText:"בית יוסף",label:"בית יוסף",place:"על הטור, סימן "+he,url:`https://www.sefaria.org/Beit_Yosef,_Orach_Chayim.${n}`,html:list.map(b=>b.text).join("<br><br>"), ex: list.some(b=>b.ex) ? list.map(b=>b.ex || b.text.replace(/<[^>]+>/g,"")).join("\n\n") : ""});
+  return srcCard({tag:"tur",tagText:"בית יוסף",label:"בית יוסף",place:"על הטור, סימן "+he,url:`https://www.sefaria.org/${secOf(siman(n)).by_url}.${n}`,html:list.map(b=>b.text).join("<br><br>"), ex: list.some(b=>b.ex) ? list.map(b=>b.ex || b.text.replace(/<[^>]+>/g,"")).join("\n\n") : ""});
 }
 function pieceHtml(p, compact){ const w=p.text.replace(/<[^>]+>/g,"").split(/\s+/).length; const fold=compact&&(p.pre||p.post)&&w>45; return `<div class="pblock">${p.pre?`<div class="cnote">${esc(p.pre)}</div>`:""}${fold?`<details class="lsn"><summary>הלשון</summary><div class="txt">${p.text}</div></details>`:`<div class="txt">${p.text}</div>`}${p.post?`<div class="cnote post">${esc(p.post)}</div>`:""}</div>`; }
 function sumCard(list, title){
@@ -354,8 +357,8 @@ function dayLink(day){
   const keys = itemKeys(first); const next = day.items.flatMap(itemKeys).find(k => !P.seifim[k]?.learned) || keys[0];
   return "#s" + next;
 }
-function todayCard(){
-  const sch = DATA.schedule || []; if(!sch.length) return "";
+function todayCard(secId){
+  const sch = secSched(secId); if(!sch.length) return "";
   const today = ymd(new Date());
   let day = sch.find(d => d.date === today);
   // carry over: the earliest past day not finished
@@ -375,9 +378,10 @@ function todayCard(){
     ${due && day.items.length ? `<div class="sub" style="margin-top:6px">ויש ${due} סעיפים לחזרה היום</div>` : ""}
   </div>`;
 }
-function scheduleList(){
-  const sch = DATA.schedule || []; const today = ymd(new Date());
-  return `<h2>לוח הלימוד עד חנוכה</h2><div class="card list">${sch.map(d => {
+function scheduleList(secId){
+  const sch = secSched(secId); const today = ymd(new Date());
+  if(!sch.length) return "";
+  return `<h2>${esc(secOf(secId).sched_title)}</h2><div class="card list">${sch.map(d => {
     const st = dayStatus(d), dt = new Date(d.date + "T12:00:00");
     const mark = d.shabbat ? "" : !d.items.length ? "חזרה" : !st.avail ? "בהכנה" : st.done ? "✓" : `${st.learned}/${st.total}`;
     const link = d.items.length && st.avail ? dayLink(d) : (d.items.length ? null : "#review");
@@ -397,6 +401,7 @@ function render(){
   if(h === "review") return viewReview();
   if(h === "shiurim") return viewShiurim();
   if(h === "sync") return viewSync();
+  if((m = h.match(/^sec-(\w+)$/))) return viewSec(m[1]);
   if((m = h.match(/^sum-(\d+)$/))) return viewSummary(+m[1]);
   if((m = h.match(/^shiur-(\d+)/))) return viewSummary(+m[1]);
   if((m = h.match(/^s(\d+)-(\d+)$/))) return viewSeif(+m[1], +m[2]);
@@ -405,29 +410,55 @@ function render(){
 }
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
 
+function secStats(id){
+  const sims = secSimanim(id);
+  const keys = sims.flatMap(s => s.seifim.map(x => key(s.n, x.n)));
+  return {sims, total: keys.length, learned: keys.filter(k => P.seifim[k]?.learned).length};
+}
 function viewHome(){
-  $("#hdrTitle").innerHTML = `בית מדרש <small>הלכות חנוכה</small>`;
-  const days = Math.ceil((CHANUKAH - Date.now()) / DAY);
-  const total = DATA.simanim.reduce((a,s)=>a+s.seifim.length,0);
-  const learned = Object.values(P.seifim).filter(v=>v.learned).length;
+  $("#hdrTitle").innerHTML = `בית מדרש <small>תפריט ראשי</small>`;
   const due = dueList();
   const last = P.last && P.last.match(/^(\d+)-(\d+)$/);
+  const lastS = last && siman(last[1]), lastX = lastS && lastS.seifim[last[2]-1];
   $("#app").innerHTML = `
-    ${todayCard()}
-    <div class="row" style="margin:4px 0 6px;color:var(--muted);font-size:14px">${days > 0 ? `עוד ${days} ימים לנר ראשון (ערב שבת, כ״ה בכסלו)` : "חנוכה שמח"} · נלמדו ${learned} מתוך ${total} סעיפים</div>
+    <h1 style="margin-top:14px">מה לומדים היום?</h1>
+    ${(DATA.sections||[]).map(z => { const st = secStats(z.id); const sch = secSched(z.id); const today = ymd(new Date());
+      const day = sch.find(d => d.date === today) || sch.find(d => d.date > today);
+      return `<a class="card" href="#sec-${z.id}" style="display:block;text-decoration:none;color:inherit">
+        <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-weight:700;font-size:1.15em">${esc(z.title)}</div><div class="meta" style="font-size:13px;color:var(--muted)">${esc(z.sub||"")}</div></div><div class="check" style="color:var(--accent)">›</div></div>
+        <div class="meta" style="font-size:14px;margin-top:8px">${st.sims.length} סימנים מוכנים · נלמדו ${st.learned} מתוך ${st.total} סעיפים${day ? ` · ${day.date === today ? "היום" : "הבא"}: ${esc(day.label)}` : ""}</div></a>`; }).join("")}
     <div class="row">
-      ${last ? `<a class="btn ghost" href="#s${last[1]}-${last[2]}">המשך מאיפה שעצרתי: ${siman(last[1]).he}, ${esc(siman(last[1]).seifim[last[2]-1].he)}</a>` : ""}
+      ${lastX ? `<a class="btn ghost" href="#s${last[1]}-${last[2]}">המשך מאיפה שעצרתי: ${esc(secOf(lastS).title)}, ${lastS.he} ${esc(lastX.he)}</a>` : ""}
       <a class="btn ${due.length?"gold":"ghost"}" href="#review">חזרה${due.length?` (${due.length})`:""}</a>
     </div>
     <a class="card" href="#shiurim" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">✎</div><div><div style="font-weight:700">סיכומים לחזרה ולשיעור</div><div class="meta" style="font-size:13px;color:var(--muted)">כל סימן, סעיף אחרי סעיף, המהלך המלא בקצרה</div></div><div class="check" style="color:var(--accent)">›</div></a>
-    ${scheduleList()}
-    <h2>הסימנים</h2>
-    <div class="card list">${DATA.simanim.map(s => {
-      const done = s.seifim.filter(x => P.seifim[key(s.n,x.n)]?.learned).length;
-      return `<a class="item" href="#s${s.n}"><div class="num">${s.he}</div><div><div style="font-weight:700">${esc(s.title)}</div><div class="meta">${s.seifim.length} סעיפים</div></div><div class="check">${done}/${s.seifim.length}</div></a>`;
-    }).join("")}</div>
     ${window.claude ? "" : `<a class="card" href="#sync" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">⇅</div><div><div style="font-weight:700">סנכרון בין מכשירים</div><div class="meta" id="ghStatus" style="font-size:13px;color:var(--muted)">${ghStatusHtml()}</div></div><div class="check" style="color:var(--accent)">›</div></a>`}
     <p class="muted" style="font-size:13px">הטקסטים מובאים כלשונם מספריא. דברי הפתיחה, הביאורים, השאלות ותשובות "שאל את Claude" נכתבו בידי Claude.</p>`;
+}
+function viewSec(id){
+  const z = secOf(id);
+  $("#hdrTitle").innerHTML = `בית מדרש <small>${esc(z.title)}</small>`;
+  const st = secStats(id);
+  const cd = z.countdown ? Math.ceil((new Date(z.countdown.date) - Date.now()) / DAY) : null;
+  const due = dueList();
+  const last = P.last && P.last.match(/^(\d+)-(\d+)$/);
+  const lastS = last && siman(last[1]), lastOk = lastS && (lastS.sec||"chanukah") === id && lastS.seifim[last[2]-1];
+  $("#app").innerHTML = `
+    <div class="crumbs"><a href="#home">ראשי</a> › ${esc(z.title)}</div>
+    ${todayCard(id)}
+    <div class="row" style="margin:4px 0 6px;color:var(--muted);font-size:14px">${cd !== null ? (cd > 0 ? esc(z.countdown.before.replace("{d}", cd)) : esc(z.countdown.after)) + " · " : ""}נלמדו ${st.learned} מתוך ${st.total} סעיפים</div>
+    <div class="row">
+      ${lastOk ? `<a class="btn ghost" href="#s${last[1]}-${last[2]}">המשך מאיפה שעצרתי: ${lastS.he}, ${esc(lastOk.he)}</a>` : ""}
+      <a class="btn ${due.length?"gold":"ghost"}" href="#review">חזרה${due.length?` (${due.length})`:""}</a>
+    </div>
+    <a class="card" href="#shiurim" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">✎</div><div><div style="font-weight:700">סיכומים לחזרה ולשיעור</div><div class="meta" style="font-size:13px;color:var(--muted)">כל סימן, סעיף אחרי סעיף, המהלך המלא בקצרה</div></div><div class="check" style="color:var(--accent)">›</div></a>
+    ${scheduleList(id)}
+    <h2>הסימנים</h2>
+    <div class="card list">${st.sims.map(s => {
+      const done = s.seifim.filter(x => P.seifim[key(s.n,x.n)]?.learned).length;
+      const part = s.total && s.total > s.seifim.length ? ` (מתוך ${s.total} – השאר בהכנה)` : "";
+      return `<a class="item" href="#s${s.n}"><div class="num">${s.he}</div><div><div style="font-weight:700">${esc(s.title)}</div><div class="meta">${s.seifim.length} סעיפים${part}</div></div><div class="check">${done}/${s.seifim.length}</div></a>`;
+    }).join("")}</div>`;
 }
 
 
@@ -472,18 +503,19 @@ function viewSiman(n){
   const s = siman(n);
   $("#hdrTitle").innerHTML = `סימן ${s.he} <small>${esc(s.title)}</small>`;
   $("#app").innerHTML = `
-    <div class="crumbs"><a href="#home">הלכות חנוכה</a> › סימן ${s.he}</div>
+    <div class="crumbs">${secCrumb(s)} › סימן ${s.he}</div>
     <h1>סימן ${s.he} · ${esc(s.title)}</h1>
     <div class="card intro"><span class="pill">פתיחה לסימן</span><div style="height:8px"></div>${s.intro.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
     ${DATA.summaries && DATA.summaries[String(n)] ? `<div class="row"><a class="btn ghost sm" href="#sum-${n}">✎ סיכום הסימן – לחזרה ולשיעור</a></div>` : ""}
     <h2>הסעיפים</h2>
+    ${s.total && s.total > s.seifim.length ? `<p class="muted" style="font-size:14px;margin:0 0 6px">בסימן ${s.total} סעיפים. מוכנים כרגע ${s.seifim.length}, והשאר בהכנה.</p>` : ""}
     <div class="card list">${s.seifim.map(x => {
       const st = P.seifim[key(n,x.n)];
       return `<a class="item" href="#s${n}-${x.n}"><div class="num">${x.he}</div><div><div style="font-weight:700">${esc(x.title)}</div><div class="meta">${x.sources.length} מקורות · ${x.comm.length} נושאי כלים</div></div><div class="check">${st?.learned?"✓ נלמד":""}</div></a>`;
     }).join("")}</div>
     <h2>הטור – סימן ${s.he}, בשלמותו</h2>
     ${note("על הטור", s.tur_note)}
-    ${srcCard({tag:"tur", tagText:"טור", label:"טור אורח חיים", place:"סימן "+s.he, url:`https://www.sefaria.org/Tur,_Orach_Chayim.${n}`, html:s.tur.join("<br>")})}`;
+    ${srcCard({tag:"tur", tagText:"טור", label:"טור "+secOf(s).book, place:"סימן "+s.he, url:`https://www.sefaria.org/${secOf(s).tur_url}.${n}`, html:s.tur.join("<br>")})}`;
   wireMore($("#app"));
 }
 
@@ -499,12 +531,13 @@ function viewSeif(n, i){
   if(x.by.length) steps.push(["by","טור ובית יוסף"]);
   steps.push(["sa","שו״ע ורמ״א"]);
   if(x.comm.length) steps.push(["ach","נושאי כלים"]);
-  if(x.yy.length || x.ph.length || (x.ariel||[]).length) steps.push(["yy","פוסקי זמננו"]);
+  if(x.yy.length || x.ph.length || (x.ariel||[]).length || (x.sikum||[]).length) steps.push(["yy","פוסקי זמננו"]);
+  const EXAM = !!secOf(s).exam;
   if(x.flow && x.flow.length) steps.push(["flow","תרשים"]);
   if(x.practice && x.practice.rules.length) steps.push(["prac","למעשה"]);
   steps.push(["quiz","חזרה"]); steps.push(["ask","שאל"]);
   let html = `
-    <div class="crumbs"><a href="#home">הלכות חנוכה</a> › <a href="#s${n}">סימן ${s.he}</a> › סעיף ${x.he}</div>
+    <div class="crumbs">${secCrumb(s)} › <a href="#s${n}">סימן ${s.he}</a> › סעיף ${x.he}</div>
     <h1>${esc(x.title)}</h1>
     <div class="chain" id="chain">${steps.map(([id,t])=>`<a href="#s${n}-${i}" data-go="${id}">${t}</a>`).join("")}</div>
     ${note("הקדמה", x.before)}`;
@@ -526,7 +559,7 @@ function viewSeif(n, i){
       <p class="muted" style="font-size:13px">לשון הטור עצמו מובאת בראש כל דיבור בבית יוסף. הטור המלא נמצא <a href="#s${n}">בעמוד הסימן</a>.</p></section>`;
   }
   html += `<section class="step" id="st-sa"><div class="sh"><span class="n">${++sn}</span><h3>שולחן ערוך ורמ״א</h3></div>
-    <div class="src sa"><div class="hd"><span class="tag sa">שו״ע</span><span class="lab">סימן ${s.he} סעיף ${x.he}</span><a href="https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim.${n}.${i}" target="_blank" rel="noopener">ספריא ↗</a></div><div class="txt">${x.sa}</div></div>
+    <div class="src sa"><div class="hd"><span class="tag sa">שו״ע</span><span class="lab">סימן ${s.he} סעיף ${x.he}</span><a href="https://www.sefaria.org/${secOf(s).sa_url}.${n}.${i}" target="_blank" rel="noopener">ספריא ↗</a></div><div class="txt">${x.sa}</div></div>
     ${note("בדברי השולחן ערוך", x.after_sa)}${conceptsAfter("sa")}</section>`;
   if(x.comm.length){
     html += `<section class="step" id="st-ach"><div class="sh"><span class="n">${++sn}</span><h3>נושאי כלים ואחרונים</h3></div>
@@ -534,7 +567,7 @@ function viewSeif(n, i){
       <div class="tabs" id="ctabs">${x.comm.map((c,j)=>`<button data-c="${j}" class="${j===0?"on":""}">${esc(c.label)} <span class="muted" style="font-weight:400">${c.pieces.filter(p=>!p.bg).length}</span>${c.noted?` <span title="יש הערות" style="color:var(--note)">●</span>`:""}</button>`).join("")}</div>
       <div id="cbody"></div></section>`;
   }
-  if(x.yy.length || x.ph.length || (x.ariel||[]).length){
+  if(x.yy.length || x.ph.length || (x.ariel||[]).length || (x.sikum||[]).length){
     html += `<section class="step" id="st-yy"><div class="sh"><span class="n">${++sn}</span><h3>פוסקי זמננו</h3></div>
       ${x.compact?`<details class="bgbox"><summary>פסקי ילקוט יוסף, אוהלי הלכה ופניני הלכה – בהרחבה</summary>`:""}
       ${x.yy.length ? `<div class="src"><div class="hd"><span class="tag yy">ילקוט יוסף</span><span class="lab">פסקי ילקוט יוסף</span></div>
@@ -543,6 +576,9 @@ function viewSeif(n, i){
       ${(x.ariel||[]).length ? `<div class="src"><div class="hd"><span class="tag ar">הרב אריאל</span><span class="lab">אוהלי הלכה – פסקי הרב יעקב אריאל</span></div>
         <ul class="yy">${x.ariel.map(a=>`<li>${a.own?'<span class="own">הכרעת הרב אריאל</span> ':''}${esc(a.t)} <span class="aref">(${esc(a.ref)})</span>${a.ach?`<div class="ach"><b>בהערות:</b> ${esc(a.ach)}</div>`:""}</li>`).join("")}</ul>
         <div class="srcline">מקור: אוהלי הלכה – הלכות חנוכה (מכון התורה והארץ, תשפ"ב).</div></div>` : ""}
+      ${(x.sikum||[]).length ? `<div class="src"><div class="hd"><span class="tag ar">סיכום הלכות</span><span class="lab">פסקי האחרונים ופוסקי זמננו</span></div>
+        <ul class="yy">${x.sikum.map(a=>`<li>${esc(a.t)} <span class="aref">(${esc(a.ref)})</span>${a.ach?`<div class="ach"><b>עוד:</b> ${esc(a.ach)}</div>`:""}</li>`).join("")}</ul>
+        <div class="srcline">מקור: סיכום הלכות – אבלות, הרב שמואל אהרן ברוכיאן (ישיבת מרכז הרב, תש"פ). העמודים לפי הספר.</div></div>` : ""}
       ${x.ph.map(z=>srcCard({tag:"ach",tagText:"פניני הלכה",label:"פניני הלכה",place:z.place,url:z.url,html:z.text})).join("")}
       ${x.compact?`</details>`:""}
       ${note("שים לב", x.yy_note, "warn")}
@@ -557,11 +593,11 @@ function viewSeif(n, i){
   if(x.practice && x.practice.rules.length){
     html += `<section class="step" id="st-prac"><div class="sh"><span class="n" style="background:var(--warn)">${++sn}</span><h3>הלכה למעשה</h3></div>
       <div class="card prac"><ul>${x.practice.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
-      ${x.practice.cases.length ? `<h4 class="ch">שאלות מצויות</h4>${x.practice.cases.map((c,j)=>`<div class="q case" data-j="${j}"><div class="qq">${esc(c.q)}</div><div class="qa" style="font-family:Assistant,sans-serif;font-size:16px">${esc(c.a)}</div><div class="qb"><button class="btn sm ghost reveal">מה התשובה?</button></div></div>`).join("")}` : ""}
+      ${x.practice.cases.length ? `<h4 class="ch">${EXAM ? "שאלות יישום – כמו בחלק ב׳ של המבחן" : "שאלות מצויות"}</h4>${x.practice.cases.map((c,j)=>`<div class="q case" data-j="${j}"><div class="qq">${esc(c.q)}</div><div class="qa" style="font-family:Assistant,sans-serif;font-size:16px">${esc(c.a)}</div><div class="qb"><button class="btn sm ghost reveal">מה התשובה?</button></div></div>`).join("")}` : ""}
     </section>`;
   }
-  html += `<section class="step" id="st-quiz"><div class="sh"><span class="n">${++sn}</span><h3>שאלות לחזרה</h3></div>
-    <p class="muted" style="margin:0 0 6px;font-size:14px">נסה לענות מהזיכרון, ורק אז פתח את התשובה.</p>
+  html += `<section class="step" id="st-quiz"><div class="sh"><span class="n">${++sn}</span><h3>${EXAM ? "שאלות עיון – בסגנון המבחן" : "שאלות לחזרה"}</h3></div>
+    <p class="muted" style="margin:0 0 6px;font-size:14px">${EXAM ? "ענה כמו במבחן: מקור הדין, דעות הראשונים, ופסק ההלכה. רק אז פתח את התשובה." : "נסה לענות מהזיכרון, ורק אז פתח את התשובה."}</p>
     ${x.questions.map((q,j)=>`<div class="q" data-j="${j}"><div class="qq">${j+1}. ${esc(q.q)}</div><div class="qa">${esc(q.a)}</div><div class="qb"><button class="btn sm ghost reveal">הצג תשובה</button></div></div>`).join("")}
     </section>
     <section class="step" id="st-ask"><div class="sh"><span class="n">${++sn}</span><h3>שאל את Claude על הסעיף</h3></div>
@@ -593,7 +629,8 @@ function viewSeif(n, i){
   if(sample) wireAsk(s, x);
   // bottom bar
   const bb = $("#bottomIn");
-  const next = s.seifim[i] ? `#s${n}-${i+1}` : (DATA.simanim[DATA.simanim.indexOf(s)+1] ? `#s${DATA.simanim[DATA.simanim.indexOf(s)+1].n}` : "#home");
+  const sims = secSimanim(s.sec||"chanukah"), nx = sims[sims.indexOf(s)+1];
+  const next = s.seifim[i] ? `#s${n}-${i+1}` : (nx ? `#s${nx.n}` : `#sec-${s.sec||"chanukah"}`);
   bb.innerHTML = `<button class="btn ${st?.learned?"ghost":""}" id="markBtn">${st?.learned?"✓ נלמד · חזרה "+fmtDue(st.due):"סמן כנלמד"}</button><a class="btn ghost" href="${next}" style="text-align:center;text-decoration:none">הבא ›</a>`;
   $("#bottombar").hidden = false;
   $("#markBtn").onclick = () => {
@@ -606,13 +643,14 @@ function fmtDue(t){ const d = Math.round((t - Date.now())/DAY); return d <= 0 ? 
 
 function seifContext(s, x){
   const strip = h => String(h).replace(/<br\s*\/?>/g,"\n").replace(/<[^>]+>/g,"");
-  let c = `שולחן ערוך אורח חיים סימן ${s.he} (${s.title}) סעיף ${x.he}: ${x.title}\n\n`;
+  let c = `שולחן ערוך ${secOf(s).book} סימן ${s.he} (${s.title}) סעיף ${x.he}: ${x.title}\n\n`;
   c += `[שו"ע ורמ"א]\n${strip(x.sa)}\n\n`;
   x.sources.forEach(z => c += `[${z.label} – ${z.place}]\n${strip(z.text)}\n\n`);
   if(x.by.length) c += `[בית יוסף]\n${x.by.map(b=>strip(b.text)).join("\n")}\n\n`;
   x.comm.forEach(cm => { const t = cm.pieces.map(p=>strip(p.text)).join("\n"); c += `[${cm.label}]\n${cm.key==="kh"? t.slice(0,6000) : t}\n\n`; });
   if(x.yy.length) c += `[פסקי ילקוט יוסף]\n${x.yy.join("\n")}\n\n`;
   if((x.ariel||[]).length) c += `[פסקי הרב אריאל – אוהלי הלכה]\n${x.ariel.map(a=>a.t).join("\n")}\n\n`;
+  if((x.sikum||[]).length) c += `[פסקי אחרונים ופוסקי זמננו – סיכום הלכות]\n${x.sikum.map(a=>a.t+" ("+a.ref+")"+(a.ach?" "+a.ach:"")).join("\n")}\n\n`;
   return c.slice(0, 60000);
 }
 function wireAsk(s, x){
@@ -650,7 +688,7 @@ function summaryText(n, sel){
 function viewShiurim(){
   $("#hdrTitle").innerHTML = `סיכומים <small>לחזרה ולשיעור</small>`;
   const list = DATA.simanim.filter(s => DATA.summaries && DATA.summaries[String(s.n)]);
-  $("#app").innerHTML = `<div class="crumbs"><a href="#home">הלכות חנוכה</a> › סיכומים</div><h1>סיכומים לחזרה ולשיעור</h1>
+  $("#app").innerHTML = `<div class="crumbs"><a href="#home">ראשי</a> › סיכומים</div><h1>סיכומים לחזרה ולשיעור</h1>
     <p class="lead">סיכום לכל סימן, סעיף אחרי סעיף, ובכל סעיף המהלך המלא בקצרה: גמרא, ראשונים, טור ובית יוסף, שולחן ערוך ורמ״א, אחרונים, ולמעשה. לשיעור של רבע שעה בוחרים את הסעיפים שרוצים ללמד.</p>
     <div class="card list">${list.map(s => `<a class="item" href="#sum-${s.n}"><div class="num">${s.he}</div><div><div style="font-weight:700">${esc(s.title)}</div><div class="meta">${s.seifim.length} סעיפים</div></div><div class="check" style="color:var(--accent)">›</div></a>`).join("")}</div>`;
 }
@@ -659,7 +697,7 @@ function viewSummary(n){
   if(!s || !sm) return viewShiurim();
   $("#hdrTitle").innerHTML = `סיכום <small>סימן ${s.he}</small>`;
   $("#app").innerHTML = `
-    <div class="crumbs"><a href="#home">הלכות חנוכה</a> › <a href="#shiurim">סיכומים</a> › סימן ${s.he}</div>
+    <div class="crumbs">${secCrumb(s)} › <a href="#shiurim">סיכומים</a> › סימן ${s.he}</div>
     <h1>סימן ${s.he} · ${esc(s.title)}</h1>
     <div class="sblock hook"><div class="sh2">פתיחה לשיעור</div><p>${esc(sm.hook)}</p></div>
     ${s.seifim.map(x => { const z = sm.seifim[String(x.n)]; if(!z) return "";
@@ -679,7 +717,7 @@ function viewReview(){
   $("#hdrTitle").innerHTML = `חזרה <small>לפי מרווחים</small>`;
   const due = dueList();
   const upcoming = Object.entries(P.seifim).filter(([k,v])=>v.learned && v.due > Date.now()).sort((a,b)=>a[1].due-b[1].due);
-  let html = `<div class="crumbs"><a href="#home">הלכות חנוכה</a> › חזרה</div><h1>חזרה</h1>`;
+  let html = `<div class="crumbs"><a href="#home">ראשי</a> › חזרה</div><h1>חזרה</h1>`;
   if(!due.length){
     html += `<div class="card empty">אין סעיפים לחזרה היום.${upcoming.length?`<br>החזרה הבאה: ${fmtDue(upcoming[0][1].due)}.`:"<br>כשתסמן סעיף כנלמד, הוא יחזור אליך כאן אחרי יום, 3 ימים, שבוע ו־3 שבועות."}</div>`;
   } else {
