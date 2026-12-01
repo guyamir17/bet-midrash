@@ -26,22 +26,31 @@ from excerpt import excerpt
 
 LABELS = [("Rashi on", "רש\"י"), ("Tosafot on", "תוספות"), ("Rashba on", "רשב\"א"), ("Rif ", "רי\"ף"),
           ("Rosh on", "רא\"ש"), ("Ran on", "ר\"ן"), ("Meiri on", "מאירי"), ("Ritva on", "ריטב\"א"),
-          ("Ramban on", "רמב\"ן"), ("Rabbeinu Chananel on", "ר\"ח"), ("Terumat HaDeshen", "תרומת הדשן"), ("Mishneh Torah", "רמב\"ם")]
+          ("Ramban on", "רמב\"ן"), ("Rabbeinu Chananel on", "ר\"ח"), ("Terumat HaDeshen", "תרומת הדשן"), ("Abudarham", "אבודרהם"), ("Mishneh Torah", "רמב\"ם")]
 TRACT = {"Shabbat": "שבת", "Pesachim": "פסחים", "Bava Kamma": "בבא קמא", "Megillah": "מגילה", "Sukkah": "סוכה",
          "Berakhot": "ברכות", "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Yoma": "יומא", "Menachot": "מנחות",
-         "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה"}
+         "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה",
+         "Zevachim": "זבחים"}
 MT = {"Scroll of Esther and Hanukkah": "הל' מגילה וחנוכה", "Sabbath": "הל' שבת", "Blessings": "הל' ברכות",
       "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה"}
 
 def gim(s): return s[:-1] + "״" + s[-1] if len(s) > 1 else s + "׳"
 
 def kind_label(ref):
+    if ref.startswith("Jerusalem Talmud"):
+        return "talmud", "ירושלמי"
     for p, l in LABELS:
         if ref.startswith(p):
             return ("rambam" if l == "רמב\"ם" else "rishon"), l
     return "talmud", "גמרא"
 
 def place(ref):
+    m = re.search(r"Jerusalem Talmud (\w[\w ]*?) (\d+):(\d+)", ref)
+    if m and m.group(1) in TRACT:
+        return f"{TRACT[m.group(1)]} פרק {heb_num(int(m.group(2)))} הלכה {heb_num(int(m.group(3)))}"
+    m = re.search(r"Abudarham, Chanukah", ref)
+    if m:
+        return "הלכות חנוכה"
     m = re.search(r"Rif (\w[\w ]*?) (\d+)([ab])", ref)
     if m and m.group(1) in TRACT:
         return f"{TRACT[m.group(1)]} {heb_num(int(m.group(2)))} {'ע\"א' if m.group(3)=='a' else 'ע\"ב'} בדפי הרי\"ף"
