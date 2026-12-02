@@ -86,3 +86,10 @@ Guy is preparing for the Rabbinate exam in "שמחות" (Nisan 5787): יו"ד ש
 - A long siman may be built in parts (seifim 1–14 of 340 first). The siman page shows "X of Y" automatically (`total`).
 - **Summary book** – "סיכום הלכות – אבלות" by הרב שמואל אהרן ברוכיאן (Guy supplied the PDF; it is NOT in the repo, never add it). Covers ש"מ–שמ"ז, שע"ה–ת"ג only (not שמ"ח–שס"ח). Guy ruled it a verified source, like Ohalei Halacha: everything it cites (חזון עובדיה, יביע אומר, גשר החיים, צרור החיים – הגר"מ אליהו, אגרות משה...) may be cited as verified with the exact place it gives. Put its rulings in the seif's `sikum: [{t, ref: "סיכום הלכות, עמ' N", ach?}]` (paraphrase, page number as printed in the book), shown under "פוסקי זמננו". Also use its topic list per seif as a checklist that no topic was skipped.
 - For שמ"ח–שס"ח (no summary book) work from the sources only.
+
+## סיכום מילולי ("story") – חובה לכל סעיף
+לכל סעיף מוסיפים בקובץ התוכן שדה `"story": [ ... ]` – 2–3 פסקאות פרוזה רציפה שמספרות את השתלשלות הסוגיה מההתחלה ועד הסוף, כך שאפשר לקרוא רק אותן ולהבין:
+1. גמרא וראשונים (מחלוקות – רק כשהן מפורשות).
+2. טור/בית יוסף, שולחן ערוך ורמ"א.
+3. אחרונים (מתוך הערות אהלי הלכה) ומסיימים ב"למעשה: …".
+כל טענה עם מקור בתוך הטקסט. לא פונים לקורא, ואין הערות מטא.

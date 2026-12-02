@@ -137,6 +137,8 @@ details.lsn{margin:2px 0 6px}details.lsn summary{font-size:13px;color:var(--acce
 .fig{margin:10px 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 .fig figcaption{font-size:14.5px;color:#3b3830;margin-top:8px;line-height:1.5}
 .prac{border:2px solid var(--warn);background:#fffaf6}
+.story p{margin:0 0 10px;line-height:1.75;font-size:16.5px}.story p:last-child{margin:0}
+.quick{display:inline-block;margin:4px 0 2px;text-decoration:none}
 .prac ul{margin:0;padding-inline-start:20px}
 .prac li{margin:8px 0;font-size:16px}
 .ch{margin:16px 2px 6px;font-size:16px;color:var(--warn)}
@@ -535,11 +537,13 @@ function viewSeif(n, i){
   const EXAM = !!secOf(s).exam;
   if(x.flow && x.flow.length) steps.push(["flow","תרשים"]);
   if(x.practice && x.practice.rules.length) steps.push(["prac","למעשה"]);
+  if(x.story && x.story.length) steps.push(["story","בקצרה"]);
   steps.push(["quiz","חזרה"]); steps.push(["ask","שאל"]);
   let html = `
     <div class="crumbs">${secCrumb(s)} › <a href="#s${n}">סימן ${s.he}</a> › סעיף ${x.he}</div>
     <h1>${esc(x.title)}</h1>
     <div class="chain" id="chain">${steps.map(([id,t])=>`<a href="#s${n}-${i}" data-go="${id}">${t}</a>`).join("")}</div>
+    ${x.story && x.story.length ? `<a href="#s${n}-${i}" class="btn sm ghost quick" id="toStory">אין זמן היום? הסוגיה בקצרה ↓</a>` : ""}
     ${note("הקדמה", x.before)}`;
   let sn = 0;
   if(x.sources.length){
@@ -596,6 +600,11 @@ function viewSeif(n, i){
       ${x.practice.cases.length ? `<h4 class="ch">${EXAM ? "שאלות יישום – כמו בחלק ב׳ של המבחן" : "שאלות מצויות"}</h4>${x.practice.cases.map((c,j)=>`<div class="q case" data-j="${j}"><div class="qq">${esc(c.q)}</div><div class="qa" style="font-family:Assistant,sans-serif;font-size:16px">${esc(c.a)}</div><div class="qb"><button class="btn sm ghost reveal">מה התשובה?</button></div></div>`).join("")}` : ""}
     </section>`;
   }
+  if(x.story && x.story.length){
+    html += `<section class="step" id="st-story"><div class="sh"><span class="n">${++sn}</span><h3>הסוגיה בקצרה – מההתחלה ועד הסוף</h3></div>
+      <div class="card story">${x.story.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    </section>`;
+  }
   html += `<section class="step" id="st-quiz"><div class="sh"><span class="n">${++sn}</span><h3>${EXAM ? "שאלות עיון – בסגנון המבחן" : "שאלות לחזרה"}</h3></div>
     <p class="muted" style="margin:0 0 6px;font-size:14px">${EXAM ? "ענה כמו במבחן: מקור הדין, דעות הראשונים, ופסק ההלכה. רק אז פתח את התשובה." : "נסה לענות מהזיכרון, ורק אז פתח את התשובה."}</p>
     ${x.questions.map((q,j)=>`<div class="q" data-j="${j}"><div class="qq">${j+1}. ${esc(q.q)}</div><div class="qa">${esc(q.a)}</div><div class="qb"><button class="btn sm ghost reveal">הצג תשובה</button></div></div>`).join("")}
@@ -610,6 +619,7 @@ function viewSeif(n, i){
   $("#app").innerHTML = html;
   wireMore($("#app"));
   // chain nav
+  const ts = $("#toStory"); if(ts) ts.onclick = e => { e.preventDefault(); document.getElementById("st-story")?.scrollIntoView({behavior:"smooth"}); };
   $("#chain").querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById("st-"+a.dataset.go)?.scrollIntoView({behavior:"smooth"}); });
   const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ const id = en.target.id.slice(3); $("#chain").querySelectorAll("a").forEach(a=>a.classList.toggle("on", a.dataset.go===id)); const on = $("#chain a.on"); on && on.scrollIntoView({inline:"center",block:"nearest"}); } }), {rootMargin:"-120px 0px -60% 0px"});
   document.querySelectorAll(".step").forEach(el => io.observe(el));
