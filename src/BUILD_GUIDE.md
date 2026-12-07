@@ -87,9 +87,15 @@ Guy is preparing for the Rabbinate exam in "שמחות" (Nisan 5787): יו"ד ש
 - **Summary book** – "סיכום הלכות – אבלות" by הרב שמואל אהרן ברוכיאן (Guy supplied the PDF; it is NOT in the repo, never add it). Covers ש"מ–שמ"ז, שע"ה–ת"ג only (not שמ"ח–שס"ח). Guy ruled it a verified source, like Ohalei Halacha: everything it cites (חזון עובדיה, יביע אומר, גשר החיים, צרור החיים – הגר"מ אליהו, אגרות משה...) may be cited as verified with the exact place it gives. Put its rulings in the seif's `sikum: [{t, ref: "סיכום הלכות, עמ' N", ach?}]` (paraphrase, page number as printed in the book), shown under "פוסקי זמננו". Also use its topic list per seif as a checklist that no topic was skipped.
 - For שמ"ח–שס"ח (no summary book) work from the sources only.
 
-## סיכום מילולי ("story") – חובה לכל סעיף
-לכל סעיף מוסיפים בקובץ התוכן שדה `"story": [ ... ]` – 2–3 פסקאות פרוזה רציפה שמספרות את השתלשלות הסוגיה מההתחלה ועד הסוף, כך שאפשר לקרוא רק אותן ולהבין:
-1. גמרא וראשונים (מחלוקות – רק כשהן מפורשות).
-2. טור/בית יוסף, שולחן ערוך ורמ"א.
-3. אחרונים (מתוך הערות אהלי הלכה) ומסיימים ב"למעשה: …".
-כל טענה עם מקור בתוך הטקסט. לא פונים לקורא, ואין הערות מטא.
+## סיכום הסוגיה ("story") – חובה לכל סעיף (מורחב, Guy Dec 2026)
+Guy: the old 2–3 short paragraphs were too terse – he could not understand the Gemara dispute or the Rishonim from them. The story must let him understand the sugya well **and give a short shiur from it alone**, without opening the rest of the seif.
+Format: `"story": [{"h": "כותרת קצרה", "t": "פסקה"}, ...]` – about 6–9 headed paragraphs, ~3,000–4,500 characters in total. The app shows each `h` as a small heading. **Model: 671.json seif 2.**
+Stages (skip any that has nothing; split a stage into two paragraphs when it is rich):
+1. **השאלה** – what the seif decides and why it matters, in one or two sentences (a good opening for a shiur).
+2. **הגמרא** (or the earliest source) – who says what and where, quoting the key words; explain every hard term; lay out the question and answer step by step, including the reasons the Gemara gives.
+3. **הראשונים** – the question the Gemara left open, and each Rishon's answer *with his reasoning* (how it follows from the Gemara). A dispute only by the rule in "מחלוקות ראשונים" below.
+4. **הטור והבית יוסף** – what the BY adds and how he decides (his proof).
+5. **השולחן ערוך והרמ"א** – the ruling in their words, and how each relates to the Rishonim. A "נקודה לשיעור" sentence where there is a real insight.
+6. **האחרונים** – MB, BH, Kaf HaChayim, Sha'arei Teshuvah, Rav Ariel's notes (exam mode: ש"ך, ט"ז, פתחי תשובה, and the summary book).
+7. **למעשה** – Sephardim / Ashkenazim, each sentence with its source.
+Rules: only material already verified in the seif (sources, notes, BY, comm, yy, ariel, sikum) or text you read on Sefaria now; quote only words you checked; every claim names its source in the text; flowing Hebrew prose, no bullets, no addressing the reader, no meta-comments.

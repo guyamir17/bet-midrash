@@ -137,7 +137,7 @@ details.lsn{margin:2px 0 6px}details.lsn summary{font-size:13px;color:var(--acce
 .fig{margin:10px 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
 .fig figcaption{font-size:14.5px;color:#3b3830;margin-top:8px;line-height:1.5}
 .prac{border:2px solid var(--warn);background:#fffaf6}
-.story p{margin:0 0 10px;line-height:1.75;font-size:16.5px}.story p:last-child{margin:0}
+.story p{margin:0 0 10px;line-height:1.75;font-size:16.5px}.story .sth{margin:14px 0 4px;font-size:15.5px;color:var(--gold)}.story .sth:first-child{margin-top:0}.story p:last-child{margin:0}
 .quick{display:inline-block;margin:4px 0 2px;text-decoration:none}
 .prac ul{margin:0;padding-inline-start:20px}
 .prac li{margin:8px 0;font-size:16px}
@@ -537,13 +537,13 @@ function viewSeif(n, i){
   const EXAM = !!secOf(s).exam;
   if(x.flow && x.flow.length) steps.push(["flow","תרשים"]);
   if(x.practice && x.practice.rules.length) steps.push(["prac","למעשה"]);
-  if(x.story && x.story.length) steps.push(["story","בקצרה"]);
+  if(x.story && x.story.length) steps.push(["story","סיכום"]);
   steps.push(["quiz","חזרה"]); steps.push(["ask","שאל"]);
   let html = `
     <div class="crumbs">${secCrumb(s)} › <a href="#s${n}">סימן ${s.he}</a> › סעיף ${x.he}</div>
     <h1>${esc(x.title)}</h1>
     <div class="chain" id="chain">${steps.map(([id,t])=>`<a href="#s${n}-${i}" data-go="${id}">${t}</a>`).join("")}</div>
-    ${x.story && x.story.length ? `<a href="#s${n}-${i}" class="btn sm ghost quick" id="toStory">אין זמן היום? הסוגיה בקצרה ↓</a>` : ""}
+    ${x.story && x.story.length ? `<a href="#s${n}-${i}" class="btn sm ghost quick" id="toStory">אין זמן היום? סיכום הסוגיה ↓</a>` : ""}
     ${note("הקדמה", x.before)}`;
   let sn = 0;
   if(x.sources.length){
@@ -601,8 +601,8 @@ function viewSeif(n, i){
     </section>`;
   }
   if(x.story && x.story.length){
-    html += `<section class="step" id="st-story"><div class="sh"><span class="n">${++sn}</span><h3>הסוגיה בקצרה – מההתחלה ועד הסוף</h3></div>
-      <div class="card story">${x.story.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    html += `<section class="step" id="st-story"><div class="sh"><span class="n">${++sn}</span><h3>סיכום הסוגיה – מההתחלה ועד הסוף</h3></div>
+      <div class="card story">${x.story.map(p=>typeof p==="string"?`<p>${esc(p)}</p>`:`<h4 class="sth">${esc(p.h)}</h4><p>${esc(p.t)}</p>`).join("")}</div>
     </section>`;
   }
   html += `<section class="step" id="st-quiz"><div class="sh"><span class="n">${++sn}</span><h3>${EXAM ? "שאלות עיון – בסגנון המבחן" : "שאלות לחזרה"}</h3></div>
