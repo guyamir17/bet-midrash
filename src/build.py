@@ -20,7 +20,13 @@ SECS = {
     "aveilut": {"title": "הלכות אבלות", "sub": "הכנה למבחן הרבנות · יורה דעה ש״מ–שס״ח, שע״ה–ת״ג", "book": "יורה דעה",
                 "sa": "Shulchan Arukh, Yoreh De'ah", "tur": "Tur, Yoreh Deah", "by": "Beit Yosef, Yoreh Deah",
                 "sa_url": "Shulchan_Arukh,_Yoreh_De'ah", "tur_url": "Tur,_Yoreh_Deah", "by_url": "Beit_Yosef,_Yoreh_Deah",
-                "comm": COMM_YD, "sched": "schedule_aveilut.json", "sched_title": "לוח הלימוד", "exam": True},
+                "comm": COMM_YD, "sched": "schedule_aveilut.json", "sched_title": "לוח הלימוד", "exam": True,
+                "sikum_src": "סיכום הלכות – אבלות, הרב שמואל אהרן ברוכיאן (ישיבת מרכז הרב, תש\"פ). העמודים לפי הספר."},
+    "issur": {"title": "איסור והיתר", "sub": "הכנה למבחן הרבנות · יורה דעה ס״ט–ע״ח, פ״ז–קי״א: מליחה, בשר בחלב, תערובות", "book": "יורה דעה",
+              "sa": "Shulchan Arukh, Yoreh De'ah", "tur": "Tur, Yoreh Deah", "by": "Beit Yosef, Yoreh Deah",
+              "sa_url": "Shulchan_Arukh,_Yoreh_De'ah", "tur_url": "Tur,_Yoreh_Deah", "by_url": "Beit_Yosef,_Yoreh_Deah",
+              "comm": COMM_YD, "sched": "schedule_issur.json", "sched_title": "לוח הלימוד", "exam": True,
+              "sikum_src": "סיכום הלכות – איסור והיתר, הרב שמואל אהרן ברוכיאן (ישיבת מרכז הרב, מהדורה חמישית, תשרי תשפ\"ג). העמודים לפי הספר."},
 }
 from excerpt import excerpt
 
@@ -30,9 +36,9 @@ LABELS = [("Rashi on", "רש\"י"), ("Tosafot on", "תוספות"), ("Rashba on"
 TRACT = {"Shabbat": "שבת", "Pesachim": "פסחים", "Bava Kamma": "בבא קמא", "Megillah": "מגילה", "Sukkah": "סוכה",
          "Berakhot": "ברכות", "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Yoma": "יומא", "Menachot": "מנחות",
          "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה",
-         "Zevachim": "זבחים", "Arakhin": "ערכין"}
+         "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין"}
 MT = {"Scroll of Esther and Hanukkah": "הל' מגילה וחנוכה", "Sabbath": "הל' שבת", "Blessings": "הל' ברכות",
-      "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה"}
+      "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה", "Forbidden Foods": "הל' מאכלות אסורות"}
 
 def gim(s): return s[:-1] + "״" + s[-1] if len(s) > 1 else s + "׳"
 
@@ -139,10 +145,9 @@ def build_siman(C):
             for book, k, _ in CM:
                 if r.startswith(book + " "):
                     m = re.search(r" (\d+):(\d+)", r)
-                    if m and int(m.group(1)) == n:
+                    if m and int(m.group(1)) == n and r not in skip:
                         linked.setdefault(k, set()).add(int(m.group(2)))
-                        if r not in skip:
-                            comms[k].append(r)
+                        comms[k].append(r)
         for r in sc.get("comm_extra", []):
             for book, k, _ in CM:
                 if r.startswith(book + " ") and r not in comms[k]:
