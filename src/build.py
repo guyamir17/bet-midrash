@@ -36,7 +36,7 @@ LABELS = [("Rashi on", "רש\"י"), ("Tosafot on", "תוספות"), ("Rashba on"
 TRACT = {"Shabbat": "שבת", "Pesachim": "פסחים", "Bava Kamma": "בבא קמא", "Megillah": "מגילה", "Sukkah": "סוכה",
          "Berakhot": "ברכות", "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Yoma": "יומא", "Menachot": "מנחות",
          "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה",
-         "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין"}
+         "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין", "Moed Katan": "מועד קטן", "Nedarim": "נדרים"}
 MT = {"Scroll of Esther and Hanukkah": "הל' מגילה וחנוכה", "Sabbath": "הל' שבת", "Blessings": "הל' ברכות",
       "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה", "Forbidden Foods": "הל' מאכלות אסורות"}
 
@@ -69,6 +69,9 @@ def place(ref):
     m = re.search(r"Terumat HaDeshen, Part I (\d+)", ref)
     if m:
         return f"חלק א, סימן {heb_num(int(m.group(1)))}"
+    m = re.search(r"Tractate Semachot (\d+):(\d+)", ref)
+    if m:
+        return f"מסכת שמחות {heb_num(int(m.group(1)))}, {heb_num(int(m.group(2)))}"
     m = re.search(r"Tractate Soferim (\d+):(\d+)", ref)
     if m:
         return f"מסכת סופרים {heb_num(int(m.group(1)))}, {heb_num(int(m.group(2)))}"
