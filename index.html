@@ -52,6 +52,19 @@ h2{font-family:"Frank Ruhl Libre",serif;font-size:21px;margin:26px 0 10px}
 .chain::-webkit-scrollbar{display:none}
 .chain a{flex:none;text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
 .chain a.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.daynav{background:#eef3f9;border:1px solid #d5e0ec;border-radius:12px;padding:9px 11px;margin:10px 0 4px}
+.daynav .dl{font-size:13.5px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.daynav .dl span{font-weight:400;color:var(--muted)}
+.snav{display:flex;gap:6px;flex-wrap:wrap}
+.snav a{text-decoration:none;font-size:13.5px;font-weight:600;color:#2f2a22;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.snav a.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.snav a.done{color:var(--muted)}
+.simnav{margin:6px 0 2px}
+.simnav summary{font-size:13.5px;color:var(--muted);cursor:pointer;padding:4px 0}
+.simnav .snav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0 6px}
+.simnav .snav::-webkit-scrollbar{display:none}
+.simnav .snav a{flex:none;min-width:34px;text-align:center}
+.bottombar .btn.prev{flex:0 0 auto;padding-inline:14px}
 .step{scroll-margin-top:110px}
 .step > .sh{display:flex;align-items:center;gap:8px;margin:28px 0 8px}
 .step > .sh .n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -360,6 +373,30 @@ function dayLink(day){
   const keys = itemKeys(first); const next = day.items.flatMap(itemKeys).find(k => !P.seifim[k]?.learned) || keys[0];
   return "#s" + next;
 }
+function seifDay(k, secId){
+  const days = secSched(secId).filter(d => d.items.length && d.items.flatMap(itemKeys).includes(k));
+  const today = ymd(new Date());
+  return days.find(d => d.date === today) || days[0] || null;
+}
+function dayNavHtml(k, s){
+  const day = seifDay(k, s.sec||"chanukah"); if(!day) return "";
+  const keys = day.items.flatMap(itemKeys), pos = keys.indexOf(k) + 1;
+  const learned = keys.filter(z => P.seifim[z]?.learned).length;
+  const dt = new Date(day.date + "T12:00:00"), today = ymd(new Date());
+  const when = day.date === today ? "הלימוד של היום" : `לימוד יום ${HEBDAY[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}`;
+  const chips = keys.map(z => {
+    const [a, b] = z.split("-").map(Number), sm = siman(a), xx = sm && sm.seifim[b-1];
+    if(!xx) return "";
+    const lab = (a === s.n ? "סעיף " : sm.he + " ") + xx.he + (P.seifim[z]?.learned ? " ✓" : "");
+    return `<a href="#s${z}" class="${z===k?"on":""}${P.seifim[z]?.learned&&z!==k?" done":""}">${lab}</a>`;
+  }).join("");
+  return `<div class="daynav"><div class="dl">${when}: סעיף ${pos} מתוך ${keys.length} <span>· נלמדו ${learned}</span></div><div class="snav">${chips}</div></div>`;
+}
+function simNavHtml(s, i){
+  const built = s.seifim.length, total = s.total || built;
+  const chips = s.seifim.map(z => `<a href="#s${s.n}-${z.n}" class="${z.n===i?"on":""}">${z.he}${P.seifim[key(s.n,z.n)]?.learned&&z.n!==i?"✓":""}</a>`).join("");
+  return `<details class="simnav"><summary>לסעיף אחר בסימן ${s.he} (${built<total?`${built} מוכנים מתוך ${total}`:`${total} סעיפים`})</summary><div class="snav">${chips}</div></details>`;
+}
 function todayCard(secId){
   const sch = secSched(secId); if(!sch.length) return "";
   const today = ymd(new Date());
@@ -543,6 +580,7 @@ function viewSeif(n, i){
   let html = `
     <div class="crumbs">${secCrumb(s)} › <a href="#s${n}">סימן ${s.he}</a> › סעיף ${x.he}</div>
     <h1>${esc(x.title)}</h1>
+    ${dayNavHtml(k, s)}${simNavHtml(s, i)}
     <div class="chain" id="chain">${steps.map(([id,t])=>`<a href="#s${n}-${i}" data-go="${id}">${t}</a>`).join("")}</div>
     ${x.story && x.story.length ? `<a href="#s${n}-${i}" class="btn sm ghost quick" id="toStory">אין זמן היום? סיכום הסוגיה ↓</a>` : ""}
     ${note("הקדמה", x.before)}`;
@@ -642,7 +680,8 @@ function viewSeif(n, i){
   const bb = $("#bottomIn");
   const sims = secSimanim(s.sec||"chanukah"), nx = sims[sims.indexOf(s)+1];
   const next = s.seifim[i] ? `#s${n}-${i+1}` : (nx ? `#s${nx.n}` : `#sec-${s.sec||"chanukah"}`);
-  bb.innerHTML = `<button class="btn ${st?.learned?"ghost":""}" id="markBtn">${st?.learned?"✓ נלמד · חזרה "+fmtDue(st.due):"סמן כנלמד"}</button><a class="btn ghost" href="${next}" style="text-align:center;text-decoration:none">הבא ›</a>`;
+  const prv = i > 1 ? `#s${n}-${i-1}` : null;
+  bb.innerHTML = `${prv?`<a class="btn ghost prev" href="${prv}" style="text-align:center;text-decoration:none">הקודם</a>`:""}<button class="btn ${st?.learned?"ghost":""}" id="markBtn">${st?.learned?"✓ נלמד · חזרה "+fmtDue(st.due):"סמן כנלמד"}</button><a class="btn ghost" href="${next}" style="text-align:center;text-decoration:none">הבא ›</a>`;
   $("#bottombar").hidden = false;
   $("#markBtn").onclick = () => {
     if(P.seifim[k]?.learned){ toast("הסעיף כבר בתוכנית החזרות"); return; }
