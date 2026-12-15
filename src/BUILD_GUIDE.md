@@ -69,6 +69,7 @@ Never infer a dispute between Rishonim from the fact that they say different thi
 2. a Rishon explicitly rejects another in his own words (e.g. the Rashba on Rashi: "ואינו מחוור בעיני");
 3. a reliable website (yeshiva.org.il, etzion.org.il, toraland.org.il, Peninei Halakha, din.org.il etc.) states it – cite the page.
 Otherwise present the views as complementary, without "חולק".
+**Name every view (Guy, Dec 2026):** wherever the text says "שתי הדעות", "מחלוקת", "יש אומרים", "לצאת ידי כולם" or the like, spell out each view and who holds it, with its place. If you cannot name both sides from a source you read, do not write the phrase: state only the side you verified. (Error caught in 340:1: "וכך מתקיימות שתי הדעות" without saying which.)
 In `flow`, a stage with a documented dispute gets `"rel": "מחלוקת"` and `"src": "<where the dispute is stated>"`; the app shows "⇄ מחלוקת · מקור: …". Stages without it are read as complementary views.
 Only name a Rishon in a stage if you read his words (in the BY, on Sefaria, or on a cited site).
 
