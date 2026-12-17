@@ -36,7 +36,8 @@ LABELS = [("Rashi on", "רש\"י"), ("Tosafot on", "תוספות"), ("Rashba on"
 TRACT = {"Shabbat": "שבת", "Pesachim": "פסחים", "Bava Kamma": "בבא קמא", "Megillah": "מגילה", "Sukkah": "סוכה",
          "Berakhot": "ברכות", "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Yoma": "יומא", "Menachot": "מנחות",
          "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה",
-         "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין", "Moed Katan": "מועד קטן", "Nedarim": "נדרים"}
+         "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין", "Moed Katan": "מועד קטן", "Nedarim": "נדרים",
+         "Bekhorot": "בכורות", "Niddah": "נדה", "Sanhedrin": "סנהדרין", "Ketubot": "כתובות"}
 MT = {"Scroll of Esther and Hanukkah": "הל' מגילה וחנוכה", "Sabbath": "הל' שבת", "Blessings": "הל' ברכות",
       "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה", "Forbidden Foods": "הל' מאכלות אסורות"}
 
