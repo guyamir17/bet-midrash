@@ -185,16 +185,18 @@ blockquote cite{display:block;font-family:Assistant,sans-serif;font-style:normal
 .intro p{margin:0 0 10px;font-size:16.5px}
 .empty{color:var(--muted);text-align:center;padding:20px}
 @font-face{font-family:"BA Frank Ruhl";font-weight:400;font-style:normal;font-display:swap;src:local("BA Frank Ruhl"),local("BAFrankRuhl-Regular"),url("BAFrankRuhl-Regular.otf") format("opentype")}
-.wk{--bk:"BA Frank Ruhl","Frank Ruhl Libre",serif}
+@font-face{font-family:"BA HaYetzira";font-weight:400;font-style:normal;font-display:swap;src:local("BA HaYetzira Bold"),local("BA-HaYetzira-Bold"),url("BA-HaYetzira-Bold.otf") format("opentype")}
+.wk{--bk:"BA Frank Ruhl","Frank Ruhl Libre",serif;--hd:"BA HaYetzira","Frank Ruhl Libre",serif}
 .wk .book{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 22px;margin:12px 0;color:#111}
-.wk .book h1{text-align:center;font-size:26px;margin:0 0 2px}
+.wk .book h1,.wk .book h2.wsec,.wk .book .wseif h3,.wk .book .story .sth{font-family:var(--hd);font-weight:400}
+.wk .book h1{text-align:center;font-size:28px;margin:0 0 2px}
 .wk .book .wsub{text-align:center;font-family:var(--bk);font-size:17px;margin-bottom:18px}
 .wk .book h2.wsec{text-align:center;font-size:21px;margin:26px 0 4px;padding-bottom:6px;border-bottom:1px solid #111}
 .wk .book .wseif{margin:20px 0 0}
-.wk .book .wseif h3{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:18px;text-align:center;margin:0 0 8px}
+.wk .book .wseif h3{font-size:19px;text-align:center;margin:0 0 8px}
 .wk .book .wseif h3 a{font-family:Assistant,sans-serif;font-weight:400;font-size:13px;margin-inline-start:6px}
 .wk .book .story p{font-family:var(--bk);text-align:justify;text-justify:inter-word;font-size:18px;line-height:1.6;margin:0 0 8px;color:#111}
-.wk .book .story .sth{font-family:"Frank Ruhl Libre",serif;font-weight:700;color:#111;font-size:16.5px;margin:12px 0 2px}
+.wk .book .story .sth{color:#111;font-size:17px;margin:12px 0 2px}
 .wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .wkctl label{font-size:14px;display:flex;gap:4px;align-items:center}
 @media print{
