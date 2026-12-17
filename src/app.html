@@ -184,6 +184,25 @@ blockquote cite{display:block;font-family:Assistant,sans-serif;font-style:normal
 .crow.lm div{font-weight:600}
 .intro p{margin:0 0 10px;font-size:16.5px}
 .empty{color:var(--muted);text-align:center;padding:20px}
+.wk h2.wsec{margin:18px 0 6px}
+.wk .wseif{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.wk .wseif h3{margin:0 0 8px;font-size:17px}
+.wk .wseif h3 small{color:var(--muted);font-weight:400;font-size:13.5px;margin-inline-start:6px}
+.wkctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.wkctl label{font-size:14px;display:flex;gap:4px;align-items:center}
+.printonly{display:none}
+@media print{
+ header.top,.bottombar,.toast,.noprint,.crumbs{display:none!important}
+ .printonly{display:block}
+ body{background:#fff}
+ .wrap{max-width:none;padding:0}
+ .wk .wseif{border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:6px 0;background:#fff;break-inside:auto}
+ .wk .wseif h3{break-after:avoid}
+ .wk h2.wsec{break-after:avoid}
+ .story p{font-size:12pt;line-height:1.55}
+ .story .sth{font-size:11.5pt;break-after:avoid}
+ @page{margin:14mm}
+}
 </style>
 </head>
 <body>
@@ -440,6 +459,8 @@ function render(){
   if(h === "review") return viewReview();
   if(h === "shiurim") return viewShiurim();
   if(h === "sync") return viewSync();
+  if(h === "week") return viewWeek(ymd(new Date()));
+  if((m = h.match(/^week-(\d{4}-\d{2}-\d{2})$/))) return viewWeek(m[1]);
   if((m = h.match(/^sec-(\w+)$/))) return viewSec(m[1]);
   if((m = h.match(/^sum-(\d+)$/))) return viewSummary(+m[1]);
   if((m = h.match(/^shiur-(\d+)/))) return viewSummary(+m[1]);
@@ -470,6 +491,7 @@ function viewHome(){
       ${lastX ? `<a class="btn ghost" href="#s${last[1]}-${last[2]}">המשך מאיפה שעצרתי: ${esc(secOf(lastS).title)}, ${lastS.he} ${esc(lastX.he)}</a>` : ""}
       <a class="btn ${due.length?"gold":"ghost"}" href="#review">חזרה${due.length?` (${due.length})`:""}</a>
     </div>
+    <a class="card" href="#week" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">ש</div><div><div style="font-weight:700">סיכום שבועי לשבת</div><div class="meta" style="font-size:13px;color:var(--muted)">סיכום הסוגיה של כל סעיף שבלוח השבוע, להדפסה</div></div><div class="check" style="color:var(--accent)">›</div></a>
     <a class="card" href="#shiurim" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">✎</div><div><div style="font-weight:700">סיכומים לחזרה ולשיעור</div><div class="meta" style="font-size:13px;color:var(--muted)">כל סימן, סעיף אחרי סעיף, המהלך המלא בקצרה</div></div><div class="check" style="color:var(--accent)">›</div></a>
     ${window.claude ? "" : `<a class="card" href="#sync" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">⇅</div><div><div style="font-weight:700">סנכרון בין מכשירים</div><div class="meta" id="ghStatus" style="font-size:13px;color:var(--muted)">${ghStatusHtml()}</div></div><div class="check" style="color:var(--accent)">›</div></a>`}
     <p class="muted" style="font-size:13px">הטקסטים מובאים כלשונם מספריא. דברי הפתיחה, הביאורים, השאלות ותשובות "שאל את Claude" נכתבו בידי Claude.</p>`;
@@ -490,6 +512,7 @@ function viewSec(id){
       ${lastOk ? `<a class="btn ghost" href="#s${last[1]}-${last[2]}">המשך מאיפה שעצרתי: ${lastS.he}, ${esc(lastOk.he)}</a>` : ""}
       <a class="btn ${due.length?"gold":"ghost"}" href="#review">חזרה${due.length?` (${due.length})`:""}</a>
     </div>
+    <a class="card" href="#week" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">ש</div><div><div style="font-weight:700">סיכום שבועי לשבת</div><div class="meta" style="font-size:13px;color:var(--muted)">סיכום הסוגיה של כל סעיף שבלוח השבוע, להדפסה</div></div><div class="check" style="color:var(--accent)">›</div></a>
     <a class="card" href="#shiurim" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="num">✎</div><div><div style="font-weight:700">סיכומים לחזרה ולשיעור</div><div class="meta" style="font-size:13px;color:var(--muted)">כל סימן, סעיף אחרי סעיף, המהלך המלא בקצרה</div></div><div class="check" style="color:var(--accent)">›</div></a>
     ${scheduleList(id)}
     <h2>הסימנים</h2>
@@ -761,6 +784,41 @@ function viewSummary(n){
   const upd = () => { const k = sel().length; $("#estm").textContent = `${k} סעיפים · כ־${Math.max(3, k*3 + 3)} דקות`; document.querySelectorAll(".seifsum").forEach(b => b.classList.toggle("off", !sel().includes(+b.dataset.n))); };
   document.querySelectorAll(".incl input").forEach(i => i.onchange = upd); upd();
   $("#copySum").onclick = async () => { try{ await navigator.clipboard.writeText(summaryText(n, sel())); toast("הסיכום הועתק"); }catch(e){ toast("ההעתקה לא הצליחה במכשיר הזה"); } };
+}
+function storyHtml(st){ return st.map(p=>typeof p==="string"?`<p>${esc(p)}</p>`:`<h4 class="sth">${esc(p.h)}</h4><p>${esc(p.t)}</p>`).join(""); }
+function viewWeek(date){
+  const d0 = new Date(date + "T12:00:00"); const sun = new Date(d0.getTime() - d0.getDay()*DAY);
+  const days = []; for(let j=0;j<7;j++) days.push(ymd(new Date(sun.getTime() + j*DAY)));
+  const fmt = x => { const t = new Date(x + "T12:00:00"); return `${t.getDate()}/${t.getMonth()+1}`; };
+  const prev = ymd(new Date(sun.getTime() - 7*DAY)), next = ymd(new Date(sun.getTime() + 7*DAY));
+  const secs = (DATA.sections||[]).map(z => {
+    const keys = []; const seen = new Set();
+    secSched(z.id).filter(dd => days.includes(dd.date)).sort((a,b)=>a.date<b.date?-1:1).forEach(dd => dd.items.flatMap(itemKeys).forEach(k => { if(!seen.has(k)){ seen.add(k); keys.push(k); } }));
+    return {z, keys};
+  }).filter(o => o.keys.length);
+  const off = lsGet("weekOff", []);
+  $("#hdrTitle").innerHTML = `סיכום שבועי <small>${fmt(days[0])} עד ${fmt(days[6])}</small>`;
+  let body = "";
+  secs.forEach(({z, keys}) => {
+    if(off.includes(z.id)) return;
+    let missing = 0;
+    const parts = keys.map(k => { const [a,b] = k.split("-").map(Number); const sm = siman(a), x = sm && sm.seifim[b-1];
+      if(!x || !(x.story && x.story.length)){ missing++; return ""; }
+      return `<div class="wseif"><h3>סימן ${sm.he} סעיף ${esc(x.he)}: ${esc(x.title)}<small class="noprint"><a href="#s${k}">לסעיף ›</a></small></h3><div class="story">${storyHtml(x.story)}</div></div>`; }).join("");
+    body += `<h2 class="wsec">${esc(z.title)}</h2>${parts}${missing?`<p class="muted noprint" style="font-size:14px">${missing} סעיפים מהלוח של השבוע עדיין בהכנה.</p>`:""}`;
+  });
+  $("#app").innerHTML = `<div class="crumbs"><a href="#home">ראשי</a> › סיכום שבועי</div>
+    <div class="wk">
+    <h1>סיכום שבועי · ${fmt(days[0])} עד ${fmt(days[6])}</h1>
+    <p class="lead noprint">סיכום הסוגיה של כל סעיף שבלוח הלימוד מיום ראשון ועד שבת, לפי הסדר.</p>
+    <div class="wkctl noprint"><a class="btn sm ghost" href="#week-${prev}">› השבוע הקודם</a><a class="btn sm ghost" href="#week-${next}">השבוע הבא ‹</a></div>
+    ${secs.length > 1 ? `<div class="wkctl noprint">${secs.map(({z}) => `<label><input type="checkbox" data-sec="${z.id}" ${off.includes(z.id)?"":"checked"}> ${esc(z.title)}</label>`).join("")}</div>` : ""}
+    <div class="wkctl noprint"><button class="btn" id="wkPrint">הדפסה</button></div>
+    ${body || `<div class="card empty">אין סעיפים בלוח הלימוד של השבוע הזה.</div>`}
+    <p class="printonly" style="font-size:9pt;color:#666;margin-top:12px">בית מדרש · סיכום שבועי ${fmt(days[0])} עד ${fmt(days[6])}</p>
+    </div>`;
+  document.querySelectorAll(".wkctl input[data-sec]").forEach(i => i.onchange = () => { const o = new Set(lsGet("weekOff", [])); i.checked ? o.delete(i.dataset.sec) : o.add(i.dataset.sec); lsSet("weekOff", [...o]); viewWeek(date); });
+  $("#wkPrint").onclick = () => { try{ window.print(); }catch(e){ toast("ההדפסה לא זמינה כאן. פתח את האתר בדפדפן"); } };
 }
 function viewReview(){
   $("#hdrTitle").innerHTML = `חזרה <small>לפי מרווחים</small>`;
