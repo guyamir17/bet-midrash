@@ -118,3 +118,12 @@ A third section, `"sec": "issur"`: Yoreh De'ah 69–78 (מליחה) and 87–111
 - **Summary book** – "סיכום הלכות – איסור והיתר" by הרב שמואל אהרן ברוכיאן (מהדורה חמישית, תשרי תשפ"ג; Guy supplied the PDF; NOT in the repo, never add it). Verified source, like the aveilut book. Rulings go into `sikum: [{t, ref: "סיכום הלכות, עמ' N", ach?}]`, paraphrased, page number as printed (printed page = PDF page − 22 in the file Guy gave). Use its topic list per seif as a checklist. The app shows the book's name from the section's `sikum_src` in build.py.
 - **Figures (Guy, Dec 2026):** in issur v'heter add `figures` wherever a picture helps understand the sugya: the order of koshering steps, salt sizes, salting sides, what is absorbed where (hot/cold, upper/lower, כדי קליפה / נטילה / שישים), vessels, time lines (12 hours, מעת לעת), decision trees for לכתחילה / דיעבד and ספרדים / אשכנזים. Model: the figures in 69.json. Keep text short; in SVG text use anchor 'start' to align right (direction is rtl); no number ranges with a dash; check every figure in a screenshot.
 - Sephardi practice: the book brings הליכות עולם / יביע אומר often – put them in `sikum` and in the practice rules for Sephardim.
+
+## סיכום בינוני (mid) – לסיכום השבועי לשבת
+לכל סעיף שנבנה כותבים גם שדה `mid`: רשימת פסקאות, כ־1,200–1,500 תווים בסך הכול, בנויה רק מתוך ה־story של אותו סעיף (בלי מקורות חדשים).
+- מבנה: פסקה או שתיים על מהלך הסוגיה (גמרא → ראשונים → בית יוסף), פסקה על השו"ע, הרמ"א והאחרונים, ובסוף פסקת `<b>למעשה:</b>`.
+- **כל משפט פותח בשם מי שאמר אותו** ("השולחן ערוך פוסק...", "הרמ"א מוסיף...", "הש"ך (ס"ק ה) מבאר..."). אין משפט בלי בעלים.
+- **אין סוגריים משותפים** כמו (שו"ע; רמ"א). סוגריים רק למיקום: (מועד קטן כ ע"ב), (ס"ק ה).
+- שורת "למעשה" מפורקת לפי פוסקים: "השולחן ערוך: ... הרמ"א: ... הש"ך: ...", כל אחד עם מה שהוא עצמו אמר.
+- התגית היחידה המותרת היא `<b>למעשה:</b>` בתחילת הפסקה האחרונה.
+- דוגמאות: 340.json סעיפים א–כ, 69.json סעיפים א–ו.
