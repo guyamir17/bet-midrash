@@ -205,12 +205,12 @@ blockquote cite{display:block;font-family:Assistant,sans-serif;font-style:normal
  html,body{background:#fff}
  .wrap{max-width:none;padding:0;margin:0}
  .wk .book{border:0;padding:0;margin:0}
- .wk .book h1{font-size:20pt}
- .wk .book .wsub{font-size:13pt}
- .wk .book h2.wsec{font-size:16pt;break-after:avoid}
- .wk .book .wseif h3{font-size:13.5pt;break-after:avoid}
- .wk .book .story p{font-size:12pt;line-height:1.5;orphans:3;widows:3}
- .wk .book .story .sth{font-size:12pt;break-after:avoid}
+ .wk .book h1{font-size:22pt}
+ .wk .book .wsub{font-size:14.5pt}
+ .wk .book h2.wsec{font-size:18pt;break-after:avoid}
+ .wk .book .wseif h3{font-size:15.5pt;break-after:avoid}
+ .wk .book .story p{font-size:14pt;line-height:1.5;orphans:3;widows:3}
+ .wk .book .story .sth{font-size:14pt;break-after:avoid}
  @page{size:A4;margin:18mm 17mm 18mm;@bottom-center{content:counter(page);font-family:"BA Frank Ruhl","Frank Ruhl Libre",serif;font-size:10pt}}
 }
 </style>
@@ -814,7 +814,7 @@ function viewWeek(date){
     secSched(z.id).filter(dd => days.includes(dd.date)).sort((a,b)=>a.date<b.date?-1:1).forEach(dd => dd.items.flatMap(itemKeys).forEach(k => { if(!seen.has(k)){ seen.add(k); keys.push(k); } }));
     return {z, keys};
   }).filter(o => o.keys.length);
-  const off = lsGet("weekOff", []); const mode = lsGet("weekMode", "mid"); const short = mode === "short";
+  const off = lsGet("weekOff2", ["issur"]); const mode = lsGet("weekMode", "mid"); const short = mode === "short";
   const hr = hrange(days[0], days[6]);
   $("#hdrTitle").innerHTML = `סיכום שבועי <small>${esc(hr)}</small>`;
   let body = "";
@@ -841,7 +841,7 @@ function viewWeek(date){
     ${body || `<p class="empty">אין סעיפים בלוח הלימוד של השבוע הזה.</p>`}
     </div>
     </div>`;
-  document.querySelectorAll(".wkctl input[data-sec]").forEach(i => i.onchange = () => { const o = new Set(lsGet("weekOff", [])); i.checked ? o.delete(i.dataset.sec) : o.add(i.dataset.sec); lsSet("weekOff", [...o]); viewWeek(date); });
+  document.querySelectorAll(".wkctl input[data-sec]").forEach(i => i.onchange = () => { const o = new Set(lsGet("weekOff2", ["issur"])); i.checked ? o.delete(i.dataset.sec) : o.add(i.dataset.sec); lsSet("weekOff2", [...o]); viewWeek(date); });
   document.querySelectorAll("input[name=wkm]").forEach(i => i.onchange = () => { lsSet("weekMode", i.value); viewWeek(date); });
   $("#wkPrint").onclick = () => { try{ window.print(); }catch(e){ toast("ההדפסה לא זמינה כאן. פתח את האתר בדפדפן"); } };
 }
