@@ -32,14 +32,15 @@ from excerpt import excerpt
 
 LABELS = [("Rashi on", "רש\"י"), ("Tosafot on", "תוספות"), ("Rashba on", "רשב\"א"), ("Rif ", "רי\"ף"),
           ("Rosh on", "רא\"ש"), ("Ran on", "ר\"ן"), ("Meiri on", "מאירי"), ("Ritva on", "ריטב\"א"),
-          ("Ramban on", "רמב\"ן"), ("Rabbeinu Chananel on", "ר\"ח"), ("Terumat HaDeshen", "תרומת הדשן"), ("Abudarham", "אבודרהם"), ("Kol Bo", "כל בו"), ("Torat HaAdam", "רמב\"ן, תורת האדם"), ("Mishneh Torah", "רמב\"ם")]
+          ("Ramban on", "רמב\"ן"), ("Rabbeinu Chananel on", "ר\"ח"), ("Terumat HaDeshen", "תרומת הדשן"), ("Abudarham", "אבודרהם"), ("Kol Bo", "כל בו"), ("Torat HaAdam", "רמב\"ן, תורת האדם"), ("Mishneh Torah", "רמב\"ם"), ("Tosefta", "תוספתא")]
 TRACT = {"Shabbat": "שבת", "Pesachim": "פסחים", "Bava Kamma": "בבא קמא", "Megillah": "מגילה", "Sukkah": "סוכה",
          "Berakhot": "ברכות", "Taanit": "תענית", "Rosh Hashanah": "ראש השנה", "Yoma": "יומא", "Menachot": "מנחות",
          "Eruvin": "עירובין", "Beitzah": "ביצה", "Bava Metzia": "בבא מציעא", "Sotah": "סוטה", "Avodah Zarah": "עבודה זרה",
          "Zevachim": "זבחים", "Arakhin": "ערכין", "Chullin": "חולין", "Moed Katan": "מועד קטן", "Nedarim": "נדרים",
          "Bekhorot": "בכורות", "Niddah": "נדה", "Sanhedrin": "סנהדרין", "Ketubot": "כתובות"}
 MT = {"Scroll of Esther and Hanukkah": "הל' מגילה וחנוכה", "Sabbath": "הל' שבת", "Blessings": "הל' ברכות",
-      "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה", "Forbidden Foods": "הל' מאכלות אסורות"}
+      "Prayer and the Priestly Blessing": "הל' תפילה", "Mourning": "הל' אבל", "Torah Study": "הל' תלמוד תורה", "Forbidden Foods": "הל' מאכלות אסורות",
+      "Foreign Worship and Customs of the Nations": "הל' עבודה זרה", "Fasts": "הל' תעניות"}
 
 def gim(s): return s[:-1] + "״" + s[-1] if len(s) > 1 else s + "׳"
 
@@ -73,6 +74,9 @@ def place(ref):
     m = re.search(r"Torat HaAdam, The Gate of Mortality, The Matter of Rending (\d+)", ref)
     if m:
         return "שער הסוף, ענין הקריעה"
+    m = re.search(r"Tosefta (\w[\w ]*?) \(Lieberman\) (\d+):(\d+)", ref)
+    if m and m.group(1) in TRACT:
+        return f"{TRACT[m.group(1)]} פרק {heb_num(int(m.group(2)))} הלכה {heb_num(int(m.group(3)))}"
     m = re.search(r"Tractate Semachot (\d+):(\d+)", ref)
     if m:
         return f"מסכת שמחות {heb_num(int(m.group(1)))}, {heb_num(int(m.group(2)))}"
